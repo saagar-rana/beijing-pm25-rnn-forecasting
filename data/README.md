@@ -4,13 +4,18 @@ Nothing in this folder except this README is committed to git: the files are lar
 
 ## raw/
 
-The 12 original station files from UCI, one per station, named `PRSA_Data_<Station>_20130301-20170228.csv`.
+```
+raw/
+├── PRSA2017_Data_20130301-20170228.zip    the inner zip from UCI (notebook 01 reads this directly)
+└── Individual/
+    └── PRSA_Data_<Station>_20130301-20170228.csv   × 12, one per station
+```
 
 To get them:
 
 1. Download the zip from https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data
-2. It contains `PRSA2017_Data_20130301-20170228.zip`; unzip that too.
-3. Put the 12 CSVs directly in `data/raw/`.
+2. It contains `PRSA2017_Data_20130301-20170228.zip`. Put that file in `data/raw/`.
+3. Unzip it and put the 12 CSVs in `data/raw/Individual/`.
 
 ## processed/
 

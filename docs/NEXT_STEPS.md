@@ -1,12 +1,12 @@
 # Roadmap
 
-This is a map, not a solution. Each phase lists what to build, the questions you should be able to answer before moving on, and the traps to watch for. Write the code yourself; bring questions to Claude when you're stuck.
+This is a map, not a solution. Each phase names the notebook and team member it belongs to; file formats passed between members are in [TEAM_HANDOFFS.md](TEAM_HANDOFFS.md). Each phase lists what to build, the questions you should be able to answer before moving on, and the traps to watch for. Write the code yourself; bring questions to Claude when you're stuck.
 
 Tick the boxes as you go.
 
 ---
 
-## Phase 1: Understand the data (`01_data_exploration.ipynb`)
+## Phase 1: Understand the data (`01_intro_descriptive_stats.ipynb`, Member 1)
 
 - [ ] Load `Beijing_PM25_Combined.csv`, check shape, dtypes, and that `datetime` is a real datetime
 - [ ] Count missing values per column and per station
@@ -20,7 +20,7 @@ Tick the boxes as you go.
 
 ---
 
-## Phase 2: Clean and prepare (`02_preprocessing.ipynb`)
+## Phase 2: Clean and prepare (`02_data_preparation.ipynb`, Member 2)
 
 - [ ] Decide how to fill missing values (look up: forward fill vs. linear interpolation, and why you must do it *per station*)
 - [ ] Turn `wd` (text) into numbers. Think about why 16 one-hot columns or sin/cos of the angle might each be reasonable
@@ -35,7 +35,7 @@ Tick the boxes as you go.
 
 ---
 
-## Phase 3: Windows and a baseline (`03_baseline.ipynb`)
+## Phase 3: Windows and a baseline (`03_baseline_rnn_lstm.ipynb`, Member 3)
 
 - [ ] Write a function that turns a series into (input window, target) pairs. Inputs: the past *N* hours. Target: PM2.5 at *t + h* for h in {1, 24, 48, 72}
 - [ ] Make sure no window crosses from one station into another
@@ -48,7 +48,7 @@ This baseline is the bar every RNN has to clear (RQ1).
 
 ---
 
-## Phase 4: First RNN models (`04_rnn_models.ipynb`)
+## Phase 4: RNN models (SimpleRNN + LSTM: `03`, Member 3 · GRU: `04_gru_evaluation.ipynb`, Member 4)
 
 Start small: one station, PM2.5 history only.
 
@@ -64,7 +64,7 @@ Then scale up: all stations, more horizons.
 
 ---
 
-## Phase 5: Answer the research questions (`05_experiments.ipynb`)
+## Phase 5: Answer the research questions (RQ1: `04`, Member 4 · RQ2–RQ4: `05_heavy_pollution_inputs_winter.ipynb`, Member 5)
 
 - [ ] **RQ1:** Table and plot of error vs. horizon for each model and persistence. Where do the lines cross?
 - [ ] **RQ2:** Turn forecasts into daily "heavy / not heavy" calls. Build a confusion matrix; report hit rate (recall) and false alarm rate
@@ -73,7 +73,7 @@ Then scale up: all stations, more horizons.
 
 ---
 
-## Phase 6: Report
+## Phase 6: Report (each member writes their section; Member 5 integrates)
 
 - [ ] Save final figures to `results/figures/`
 - [ ] Write up methods, results per RQ, limitations

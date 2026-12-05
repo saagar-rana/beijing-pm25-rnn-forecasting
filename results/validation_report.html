@@ -1,0 +1,565 @@
+
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport"
+                  content="width=device-width, initial-scale=1">
+            <title>Beijing Air Quality - Validation Report</title>
+        </head>
+        <body style="background:#F8FAFC; padding:24px;">
+            
+    <style>
+        .validation-table {
+            width:100%;
+            border-collapse:collapse;
+            font-size:13px;
+            margin-top:10px;
+        }
+        .validation-table th {
+            background:#EDF2F7;
+            color:#243B53;
+            text-align:left;
+            padding:10px;
+            border-bottom:2px solid #CBD5E1;
+        }
+        .validation-table td {
+            padding:9px;
+            border-bottom:1px solid #E2E8F0;
+            color:#334155;
+        }
+        .validation-table tr:nth-child(even) {
+            background:#F8FAFC;
+        }
+    </style>
+
+    <div style="font-family:Arial,sans-serif;
+                background:white;
+                border:1px solid #E2E8F0;
+                border-radius:14px;
+                padding:25px;
+                max-width:1000px;">
+
+        <h2 style="color:#17365D;margin-top:0;">
+            Beijing Air Quality — Data Validation Report
+        </h2>
+
+        <p style="color:#64748B;">
+            Automated quality checks for monitoring-station data
+        </p>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            
+        <div style="background:#F4F7FB;
+                    border:1px solid #E0E7EF;
+                    border-radius:10px;
+                    padding:16px;
+                    flex:1;">
+            <div style="font-size:12px;color:#64748B;">
+                Total Records
+            </div>
+            <div style="font-size:23px;
+                        font-weight:bold;
+                        color:#243B53;">
+                420,768
+            </div>
+        </div>
+        
+        <div style="background:#F4F7FB;
+                    border:1px solid #E0E7EF;
+                    border-radius:10px;
+                    padding:16px;
+                    flex:1;">
+            <div style="font-size:12px;color:#64748B;">
+                Stations
+            </div>
+            <div style="font-size:23px;
+                        font-weight:bold;
+                        color:#243B53;">
+                12
+            </div>
+        </div>
+        
+        <div style="background:#F4F7FB;
+                    border:1px solid #E0E7EF;
+                    border-radius:10px;
+                    padding:16px;
+                    flex:1;">
+            <div style="font-size:12px;color:#64748B;">
+                Duplicate Records
+            </div>
+            <div style="font-size:23px;
+                        font-weight:bold;
+                        color:#243B53;">
+                0
+            </div>
+        </div>
+        
+        <div style="background:#F4F7FB;
+                    border:1px solid #E0E7EF;
+                    border-radius:10px;
+                    padding:16px;
+                    flex:1;">
+            <div style="font-size:12px;color:#64748B;">
+                Invalid Dates
+            </div>
+            <div style="font-size:23px;
+                        font-weight:bold;
+                        color:#243B53;">
+                0
+            </div>
+        </div>
+        
+        </div>
+    
+        <div style="margin-top:22px;">
+            <h3 style="color:#243B53; margin-bottom:5px;">
+                1. Structural Validation
+            </h3>
+            <p style="color:#66788A; font-size:13px;
+                      margin-top:0;">
+                Checks station identifiers, timestamps and duplicates.
+            </p>
+            <table class="dataframe validation-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Result</th>
+      <th>Status</th>
+    </tr>
+    <tr>
+      <th>Validation</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Duplicate station-time records</th>
+      <td>0</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <th>Invalid timestamps</th>
+      <td>0</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <th>Missing station identifiers</th>
+      <td>0</td>
+      <td>PASS</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+        
+        <div style="margin-top:22px;">
+            <h3 style="color:#243B53; margin-bottom:5px;">
+                2. Missing Values
+            </h3>
+            <p style="color:#66788A; font-size:13px;
+                      margin-top:0;">
+                Counts and percentages of missing observations.
+            </p>
+            <table class="dataframe validation-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>missing_count</th>
+      <th>missing_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>CO</th>
+      <td>20701</td>
+      <td>4.92</td>
+    </tr>
+    <tr>
+      <th>O3</th>
+      <td>13277</td>
+      <td>3.16</td>
+    </tr>
+    <tr>
+      <th>NO2</th>
+      <td>12116</td>
+      <td>2.88</td>
+    </tr>
+    <tr>
+      <th>SO2</th>
+      <td>9021</td>
+      <td>2.14</td>
+    </tr>
+    <tr>
+      <th>PM2.5</th>
+      <td>8739</td>
+      <td>2.08</td>
+    </tr>
+    <tr>
+      <th>PM10</th>
+      <td>6449</td>
+      <td>1.53</td>
+    </tr>
+    <tr>
+      <th>wd</th>
+      <td>1822</td>
+      <td>0.43</td>
+    </tr>
+    <tr>
+      <th>DEWP</th>
+      <td>403</td>
+      <td>0.10</td>
+    </tr>
+    <tr>
+      <th>TEMP</th>
+      <td>398</td>
+      <td>0.09</td>
+    </tr>
+    <tr>
+      <th>PRES</th>
+      <td>393</td>
+      <td>0.09</td>
+    </tr>
+    <tr>
+      <th>RAIN</th>
+      <td>390</td>
+      <td>0.09</td>
+    </tr>
+    <tr>
+      <th>WSPM</th>
+      <td>318</td>
+      <td>0.08</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+        
+        <div style="margin-top:22px;">
+            <h3 style="color:#243B53; margin-bottom:5px;">
+                3. Hourly Timestamp Continuity
+            </h3>
+            <p style="color:#66788A; font-size:13px;
+                      margin-top:0;">
+                Number of missing timestamps within each station&#x27;s observed date range.
+            </p>
+            <table class="dataframe validation-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Missing Hours</th>
+    </tr>
+    <tr>
+      <th>Station</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Aotizhongxin</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Changping</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Dingling</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Dongsi</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Guanyuan</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Gucheng</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Huairou</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Nongzhanguan</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Shunyi</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Tiantan</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Wanliu</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Wanshouxigong</th>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+        
+        <div style="margin-top:22px;">
+            <h3 style="color:#243B53; margin-bottom:5px;">
+                4. Negative Measurement Checks
+            </h3>
+            <p style="color:#66788A; font-size:13px;
+                      margin-top:0;">
+                Checks pollutants, rainfall and wind speed for negative values.
+            </p>
+            <table class="dataframe validation-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Negative Count</th>
+    </tr>
+    <tr>
+      <th>Variable</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>PM2.5</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>PM10</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>SO2</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>NO2</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>CO</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>O3</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>RAIN</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>WSPM</th>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+        
+        <div style="margin-top:22px;">
+            <h3 style="color:#243B53; margin-bottom:5px;">
+                5. PM2.5 Missing-Gap Distribution
+            </h3>
+            <p style="color:#66788A; font-size:13px;
+                      margin-top:0;">
+                covering gap frequency, duration and short-gap coverage 
+            </p>
+            <table class="dataframe validation-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Missing Hours</th>
+      <th>Number of Gaps</th>
+      <th>Min Gap (hrs)</th>
+      <th>Mean Gap (hrs)</th>
+      <th>Median Gap (hrs)</th>
+      <th>Max Gap (hrs)</th>
+      <th>Short Gaps (≤3 hrs)</th>
+      <th>Short Gaps (%)</th>
+      <th>short_missing_hours</th>
+      <th>short_missing_hours_pct</th>
+    </tr>
+    <tr>
+      <th>station</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Aotizhongxin</th>
+      <td>925</td>
+      <td>209</td>
+      <td>1</td>
+      <td>4.43</td>
+      <td>1.0</td>
+      <td>343</td>
+      <td>186</td>
+      <td>89.00</td>
+      <td>Short Missing Hours</td>
+      <td>Short Missing Hours (%)</td>
+    </tr>
+    <tr>
+      <th>Huairou</th>
+      <td>953</td>
+      <td>264</td>
+      <td>1</td>
+      <td>3.61</td>
+      <td>1.0</td>
+      <td>208</td>
+      <td>231</td>
+      <td>87.50</td>
+      <td>Short Missing Hours</td>
+      <td>Short Missing Hours (%)</td>
+    </tr>
+    <tr>
+      <th>Shunyi</th>
+      <td>913</td>
+      <td>279</td>
+      <td>1</td>
+      <td>3.27</td>
+      <td>1.0</td>
+      <td>197</td>
+      <td>246</td>
+      <td>88.17</td>
+      <td>Short Missing Hours</td>
+      <td>Short Missing Hours (%)</td>
+    </tr>
+    <tr>
+      <th>Changping</th>
+      <td>774</td>
+      <td>218</td>
+      <td>1</td>
+      <td>3.55</td>
+      <td>1.0</td>
+      <td>167</td>
+      <td>191</td>
+      <td>87.61</td>
+      <td>Short Missing Hours</td>
+      <td>Short Missing Hours (%)</td>
+    </tr>
+    <tr>
+      <th>Dingling</th>
+      <td>779</td>
+      <td>216</td>
+      <td>1</td>
+      <td>3.61</td>
+      <td>1.0</td>
+      <td>72</td>
+      <td>178</td>
+      <td>82.41</td>
+      <td>Short Missing Hours</td>
+      <td>Short Missing Hours (%)</td>
+    </tr>
+    <tr>
+      <th>Guanyuan</th>
+      <td>616</td>
+      <td>189</td>
+      <td>1</td>
+      <td>3.26</td>
+      <td>1.0</td>
+      <td>71</td>
+      <td>164</td>
+      <td>86.77</td>
+      <td>Short Missing Hours</td>
+      <td>Short Missing Hours (%)</td>
+    </tr>
+    <tr>
+      <th>Dongsi</th>
+      <td>750</td>
+      <td>214</td>
+      <td>1</td>
+      <td>3.50</td>
+      <td>1.0</td>
+      <td>58</td>
+      <td>186</td>
+      <td>86.92</td>
+      <td>Short Missing Hours</td>
+      <td>Short Missing Hours (%)</td>
+    </tr>
+    <tr>
+      <th>Nongzhanguan</th>
+      <td>628</td>
+      <td>253</td>
+      <td>1</td>
+      <td>2.48</td>
+      <td>1.0</td>
+      <td>56</td>
+      <td>224</td>
+      <td>88.54</td>
+      <td>Short Missing Hours</td>
+      <td>Short Missing Hours (%)</td>
+    </tr>
+    <tr>
+      <th>Gucheng</th>
+      <td>646</td>
+      <td>218</td>
+      <td>1</td>
+      <td>2.96</td>
+      <td>1.0</td>
+      <td>54</td>
+      <td>180</td>
+      <td>82.57</td>
+      <td>Short Missing Hours</td>
+      <td>Short Missing Hours (%)</td>
+    </tr>
+    <tr>
+      <th>Wanshouxigong</th>
+      <td>696</td>
+      <td>242</td>
+      <td>1</td>
+      <td>2.88</td>
+      <td>1.0</td>
+      <td>43</td>
+      <td>205</td>
+      <td>84.71</td>
+      <td>Short Missing Hours</td>
+      <td>Short Missing Hours (%)</td>
+    </tr>
+    <tr>
+      <th>Tiantan</th>
+      <td>677</td>
+      <td>355</td>
+      <td>1</td>
+      <td>1.91</td>
+      <td>1.0</td>
+      <td>24</td>
+      <td>323</td>
+      <td>90.99</td>
+      <td>Short Missing Hours</td>
+      <td>Short Missing Hours (%)</td>
+    </tr>
+    <tr>
+      <th>Wanliu</th>
+      <td>382</td>
+      <td>180</td>
+      <td>1</td>
+      <td>2.12</td>
+      <td>1.0</td>
+      <td>23</td>
+      <td>160</td>
+      <td>88.89</td>
+      <td>Short Missing Hours</td>
+      <td>Short Missing Hours (%)</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+        </div>
+        </body>
+        </html>
+        

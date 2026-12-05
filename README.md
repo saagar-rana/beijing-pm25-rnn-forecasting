@@ -29,15 +29,28 @@ The data files are not committed to git (see `.gitignore`). See [data/README.md]
 ```
 beijing-pm25-rnn-forecasting/
 ├── data/
-│   ├── raw/            12 original station CSVs (PRSA_Data_*.csv)
+│   ├── raw/            UCI zip, plus Individual/ with the 12 station CSVs
 │   └── processed/      Beijing_PM25_Combined.csv and anything you derive
 ├── docs/               proposal, roadmap (NEXT_STEPS.md)
 ├── notebooks/          numbered notebooks, run in order
 ├── src/                reusable Python code (functions you'll import into notebooks)
 └── results/
     ├── figures/        saved plots for the report
-    └── models/         saved model weights
+    ├── models/         saved model weights (not committed)
+    └── predictions/    test-set forecasts per model (committed, shared)
 ```
+
+## Notebooks and owners
+
+Run in order: each one uses files saved by the one before. The file formats passed between them are in [docs/TEAM_HANDOFFS.md](docs/TEAM_HANDOFFS.md).
+
+| Notebook | Owner | Covers |
+|---|---|---|
+| `01_intro_descriptive_stats.ipynb` | Member 1 | Descriptive statistics, initial plots |
+| `02_data_preparation.ipynb` | Member 2 | Combining, cleaning, scaling, sequences, splits |
+| `03_baseline_rnn_lstm.ipynb` | Member 3 | Persistence baseline, Simple RNN, LSTM |
+| `04_gru_evaluation.ipynb` | Member 4 | GRU, MAE/RMSE comparison by horizon (RQ1) |
+| `05_heavy_pollution_inputs_winter.ipynb` | Member 5 | Heavy-pollution alerts (RQ2), inputs (RQ3), winter drift (RQ4) |
 
 ## Getting started
 
@@ -46,6 +59,6 @@ cd beijing-pm25-rnn-forecasting
 pip install -r requirements.txt
 ```
 
-Then open `notebooks/01_data_exploration.ipynb` in VS Code or Jupyter.
+Then open your notebook in `notebooks/` in VS Code or Jupyter.
 
 The plan of work is in [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md).
